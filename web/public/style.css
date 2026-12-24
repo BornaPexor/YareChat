@@ -44,3 +44,4 @@ details{border-top:1px solid var(--line);padding:14px 4px;color:var(--sub);font-
 #ready{color:var(--sub);font-size:13px;text-align:center;margin:15px 0}
 @media(display-mode:standalone){#install,#guide{display:none}}
 @media(max-width:370px){header section{gap:4px}header{font-size:16px}header button{font-size:13px}}
+.coffee{text-align:center;margin-top:-8px;font-size:15px}.coffee a{display:inline-block;padding:6px;text-decoration-thickness:1px}

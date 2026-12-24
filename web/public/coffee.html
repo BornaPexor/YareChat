@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>یک فنجان قهوه برای برنا | یارِ چت</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/style.css">
+<script>
+let dark=matchMedia('(prefers-color-scheme: dark)').matches;
+try{dark=JSON.parse(localStorage.getItem('night'))??dark}catch{}
+document.documentElement.classList.toggle('dark',dark);
+</script>
+<style>
+body{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,var(--tint),var(--bg) 67%)}
+main{width:min(410px,92%);text-align:center}
+article{padding:30px clamp(16px,6vw,32px) 24px;box-shadow:0 18px 56px #6a300610}
+.cup{width:128px;height:104px;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+h1{font-size:24px;margin:6px 0 8px}
+p{font-size:clamp(13px,4vw,15px);margin-bottom:24px}
+.number{border-radius:16px;background:var(--tint);padding:16px 5px;margin-bottom:12px}
+small{color:var(--sub)}
+bdi{display:block;font:600 clamp(17px,5.3vw,23px)/1.8 Consolas,monospace;letter-spacing:.035em;white-space:nowrap;user-select:all;cursor:text}
+a{display:inline-block;font-size:14px;margin-top:20px;text-decoration:none}
+a:hover{text-decoration:underline}
+#status:empty{margin:0}
+</style>
+</head>
+<body>
+<main>
+<article>
+<svg class="cup" viewBox="0 0 160 130" aria-hidden="true">
+ <circle cx="80" cy="65" r="63" stroke="none" fill="var(--tint)"/>
+ <ellipse cx="80" cy="106" rx="54" ry="7" stroke="none" fill="#db641d" opacity=".18"/>
+ <path d="M66 31C54 22 76 18 65 9M84 33C73 26 94 22 84 15" stroke="var(--orange)"/>
+ <path d="M110 56C148 43 143 84 111 83" stroke="#e45808" stroke-width="8"/>
+ <path d="M34 49Q34 101 74 101Q114 101 114 49Z" fill="#ed600d" stroke="#d64c04"/>
+ <ellipse cx="74" cy="49" rx="40" ry="10" stroke="#ffac66" fill="#fff3df"/>
+ <ellipse cx="74" cy="51" rx="34" ry="6.4" fill="#64341f" stroke="none"/>
+ <path d="M74 88C46 72 69 60 74 72C80 60 102 72 74 88" stroke="none" fill="#fff9ee"/>
+ <path d="M25 100Q80 114 135 100" stroke="#df560b" stroke-width="5"/>
+</svg>
+<h1>یه قهوه برای برنا</h1>
+<p>اگر یار چت توی کلاس به کارت اومده،<br>دوس داشتی ازم حمایت کن:</p>
+<div class="number"><small>شماره کارت برنا رحمانی</small><bdi dir="ltr" id="card"></bdi></div>
+<button type="button" class="primary" id="copyCard">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4q-2 0-2-2V5q0-3 3-3h9q2 0 2 2v1"/></svg>
+ کپی شماره کارت
+</button>
+<output id="status" aria-live="polite"></output>
+</article>
+<a href="/">→ بازگشت به یارِ چت</a>
+</main>
+<script>
+const card=document.querySelector('#card'),statusLine=document.querySelector('#status');
+if(!card.textContent.trim()){
+ document.querySelector('.number').hidden=true;
+ document.querySelector('#copyCard').hidden=true;
+ const link=document.createElement('a');
+ link.href='https://yarechat.borna-rahmani.workers.dev/coffee';
+ link.textContent='مشاهدهٔ شماره کارت در سایت اصلی';
+ statusLine.append(link);
+}
+document.querySelector('#copyCard').onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(card.textContent.replaceAll(' ',''));
+  statusLine.textContent='شماره کارت کپی شد. ممنون از محبتت 🧡';
+ }catch{
+  window.getSelection().selectAllChildren(card);
+  statusLine.textContent='شماره کارت رو انتخاب کردم. لطفاً دستی کپی کن.';
+ }
+};
+</script>
+</body>
+</html>
