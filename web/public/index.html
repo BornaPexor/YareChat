@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; connect-src 'self' https://yarechat-entry.borna-rahmani.workers.dev; form-action 'none'; base-uri 'none'">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-192.png">
+<meta name="theme-color" content="#fff8f1">
+<script>
+let night=matchMedia('(prefers-color-scheme: dark)').matches;
+try{night=JSON.parse(localStorage.getItem('night'))??night}catch{}
+function paint(){document.documentElement.classList.toggle('dark',night);document.querySelector('[name=theme-color]').content=night?'#1d1916':'#fff8f1'}
+paint();
+</script>
+<title>یارِ چت | فارسی‌نویس ادوبی کانکت</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<header><section><img src="/icon-192.png" width="42" height="42" alt="">یارِ چت</section><section><button id="install">نصب برنامه</button><button id="mode">تم تاریک</button></section></header>
+<details id="guide" hidden><summary>راهنمای نصب</summary>در اندروید از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را بزنید. در آیفون، سایت را در Safari باز کنید و از بخش اشتراک‌گذاری، Add to Home Screen را انتخاب کنید. در کامپیوتر، گزینهٔ نصب را در منوی Chrome یا Edge جست‌وجو کنید.</details>
+<h1>فارسی‌نویس ادوبی کانکت</h1>
+<div id="entry">
+<p>برای ورود به ابزار کلاس، مشخصات خود را وارد کنید.</p>
+<article>
+<form id="signup" autocomplete="off">
+<label for="full">نام و نام خانوادگی</label>
+<input id="full" maxlength="90" autocomplete="name" required placeholder="مثلاً سارا محمدی">
+<label for="choose">واحد دانشگاه آزاد اسلامی</label>
+<button id="choose" type="button" aria-controls="picker" aria-expanded="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg><span>انتخاب واحد دانشگاهی</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="picker" hidden>
+<input type="search" id="search" placeholder="نام شهر، واحد یا استان" aria-label="جست‌وجوی واحد دانشگاهی">
+<div id="options"></div>
+<button type="button" id="other">واحدم در فهرست نیست</button>
+</div>
+<input id="custom" hidden maxlength="110" placeholder="نام واحد و استان" aria-label="نام واحد و استان">
+<p class="notice">با ورود، نام، واحد دانشگاهی، نشانی IP و زمان ورود شما برای گزارش استفاده ثبت می‌شود.</p>
+<div id="error" role="alert"></div>
+<button class="primary" id="submit" disabled>ورود به یارِ چت ←</button>
+<button type="button" id="offline" hidden>ادامهٔ آفلاین بدون ثبت ورود جدید</button>
+</form>
+</article>
+</div>
+<div id="tool" hidden>
+<p>پیام را اینجا بنویسید، کپی کنید و در چت کلاس بچسبانید.</p>
+<article>
+<section><label for="msg"><b>پیام شما</b></label><button id="clear">پاک کردن</button></section>
+<textarea id="msg" rows="5" autocomplete="off" spellcheck="false" placeholder="مثلاً سلام، صدای من رو دارید؟"></textarea>
+<button id="copy" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16H4q-2 0-2-2V5q0-3 3-3h9q2 0 2 2v1"/></svg>تبدیل و کپی پیام</button>
+<output aria-live="polite">هنگام کپی، «ی» فارسی به «ي» عربی تبدیل می‌شود.</output>
+<textarea id="manual" hidden readonly aria-label="متن آمادهٔ کپی"></textarea>
+</article>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>این ابزار متن شما را فقط در مرورگرتان تبدیل می‌کند.</footer><button id="leave">خروج و تغییر کاربر</button>
+<details><summary>چطور پیام را در چت کلاس بچسبانم؟</summary>در گوشی، انگشتتان را روی کادر چت نگه دارید و «چسباندن» (Paste) را بزنید. در ویندوز از <bdi>Ctrl + V</bdi> و در مک از <bdi>⌘ + V</bdi> استفاده کنید.</details>
+<details><summary>چرا حرف «ی» تغییر می‌کند؟</summary>در بعضی نسخه‌های ادوبی کانکت، «ی» فارسی ترتیب حروف را به هم می‌زند. این ابزار فقط همان حرف را هنگام کپی جایگزین می‌کند. متن اصلی در کادر بالا باقی می‌ماند.</details>
+</div>
+<div id="ready" role="status"></div>
+<footer class="credit">ساخته شده با ❤️ توسط برنا رحمانی</footer>
+</main>
+<script src="/login.js" defer></script>
+<script>
+const [msg,manual]=document.querySelectorAll('textarea'), copy=document.querySelector('#copy'), result=document.querySelector('output'), hint=result.textContent;
+function refresh(){copy.disabled=!msg.value.trim();manual.hidden=true;manual.value='';result.textContent=hint}
+msg.oninput=refresh;
+document.querySelector('#clear').onclick=()=>{msg.value='';refresh();msg.focus()};
+copy.onclick=async()=>{
+ const original=msg.value,text=original.replaceAll('ی','ي');
+ try{await navigator.clipboard.writeText(text);if(msg.value===original)result.textContent='کپی شد! حالا پیام را در چت کلاس بچسبانید.'}
+ catch{if(msg.value!==original)return;manual.hidden=false;manual.value=text;manual.focus();manual.select();manual.setSelectionRange(0,text.length);result.textContent='متن زیر را انتخاب و دستی کپی کنید.'}
+};
+refresh();
+</script>
+<script>
+const mode=document.querySelector('#mode'),install=document.querySelector('#install'),guide=document.querySelector('#guide'),ready=document.querySelector('#ready');
+function label(){mode.textContent=night?'تم روشن':'تم تاریک'}
+label();
+mode.onclick=()=>{night=!night;paint();label();try{localStorage.setItem('night',JSON.stringify(night))}catch{}};
+let promptEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e});
+install.onclick=async()=>{if(promptEvent){const e=promptEvent;promptEvent=null;await e.prompt()}else{guide.hidden=!guide.hidden;guide.open=!guide.hidden}};
+window.addEventListener('appinstalled',()=>{install.hidden=guide.hidden=true});
+if(location.protocol==='file:'){install.hidden=true;ready.textContent='نسخهٔ آفلاین'}
+else if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{ready.textContent='✓ آمادهٔ استفادهٔ آفلاین'}).catch(()=>{ready.textContent='ذخیرهٔ آفلاین در این مرورگر انجام نشد.'});
+</script>
+</html>
